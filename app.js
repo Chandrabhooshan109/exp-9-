@@ -1,0 +1,22 @@
+const EventEmitter = require('events');
+
+const eventEmitter = new EventEmitter();
+
+eventEmitter.on('greet',(name)=>{
+    console.log(`Hello,${name}!`);
+});
+
+eventEmitter.on('farewell',(name)=>{
+    console.log(`Gooodbye teri mc,${name}!`);
+});
+const userAction = (action,name)=>{
+    eventEmitter.emit(action,name);
+    
+};
+const simulateUserActions=()=>{
+userAction('greet','Alice');
+userAction('greet','Ayushi');
+userAction('farewell','Bobz');
+};
+module.exports=simulateUserActions
+
